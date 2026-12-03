@@ -2,7 +2,7 @@
 // Netin ollessa päällä haetaan aina uusin versio (päivitykset näkyvät heti), muuten käytetään talletettua.
 const C = 'laskuvihko-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'calc.js', 'graph.js', 'draw.js', 'webfs.js',
-  'kieli.js', 'kielet/en.js', 'kaavasto.js', 'kaavasto-mat.js', 'kaavasto-fys.js', 'kaavasto-taul.js',
+  'links.js', 'giac-lataa.js', 'kieli.js', 'kielet/en.js', 'kaavasto.js', 'kaavasto-mat.js', 'kaavasto-fys.js', 'kaavasto-taul.js',
   'vendor/mathlive.min.js', 'vendor/nerdamer.min.js', 'vendor/modern-screenshot.js', 'icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

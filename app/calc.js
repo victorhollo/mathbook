@@ -1,7 +1,7 @@
 // Laskuvihko: LaTeX (MathLive) -> nerdamer, and the calculations.
 const Calc = (() => {
   const FUNCS = {sin:1,cos:1,tan:1,cot:1,arcsin:'asin',arccos:'acos',arctan:'atan',sinh:1,cosh:1,tanh:1,
-    ln:'log',lg:'log10',log:'log10',exp:1,abs:1,sqrt:1,max:1,min:1,sgn:'sign',sign:1,floor:1,ceil:1,round:1,
+    ln:'log',lg:'log10',log:'log10',exp:1,abs:1,sqrt:1,max:1,min:1,sgn:'sign',sign:1,floor:1,ceil:1,round:1,erf:1,
     asin:1,acos:1,atan:1,arcsec:'asec',sec:1,csc:1,mod:1,nCr:1,binom:'nCr',gcd:1,lcm:1,syt:'gcd',pyj:'lcm'};
   // functions with several arguments: a comma between them is not a decimal comma (max(2,5) = 5);
   // 2 = only ; separates (round(2,5) is round(2.5), round(2,345;2) = 2,35)
@@ -168,8 +168,9 @@ const Calc = (() => {
         }
         if (cmd === 'left') {
           let d = s[i];
-          if (d === '\\') { const k = peekCmd(); i += k.length + 1; d = (k === 'vert' || k === '|') ? '|' : '('; } else i++;
-          if (d === '|') { out.push({t:'func', v:'abs'}); out.push({t:'lp'}); absStack.push(1); }
+          if (d === '\\') { const k = peekCmd(); i += k.length + 1; d = (k === 'vert' || k === '|') ? '|' : (k === 'lfloor' || k === 'lceil') ? k : '('; } else i++;
+          if (d === 'lfloor' || d === 'lceil') { out.push({t:'func', v: d.slice(1)}); out.push({t:'lp'}); }
+          else if (d === '|') { out.push({t:'func', v:'abs'}); out.push({t:'lp'}); absStack.push(1); }
           else if (d !== '.') out.push({t:'lp'});
           continue;
         }
@@ -180,6 +181,8 @@ const Calc = (() => {
           continue;
         }
         if (cmd === 'vert' || cmd === '|') { absToggle(); continue; }
+        if (cmd === 'lfloor' || cmd === 'lceil') { out.push({t:'func', v: cmd.slice(1)}); out.push({t:'lp'}); continue; }
+        if (cmd === 'rfloor' || cmd === 'rceil') { out.push({t:'rp'}); continue; }
         if (cmd === 'cdot' || cmd === 'times' || cmd === 'ast') { out.push({t:'op', v:'*'}); continue; }
         if (cmd === 'div') { out.push({t:'op', v:'/'}); continue; }
         if (cmd === 'pi') { out.push({t:'var', v:'pi'}); continue; }
@@ -1434,6 +1437,13 @@ const Calc = (() => {
     const parts = splitEq(latex);
     if (parts.length > 2 && !isSys && !latex.includes(';')) { latex = parts[parts.length - 1]; if (action === 'solve') action = 'calc'; }
     if (cond && !opt.v) opt = {...opt, v: cond.v};
+    // i kirjaimena (korko: (1+i)^{12}=1,1): ratkaistaan, kun i on yhtälön ainoa kirjain tai se on valittu
+    const IRE = /(?<![\\a-zA-Z])i(?![a-zA-Z])/g;
+    let iVar = null;
+    if (action === 'solve' && IRE.test(latex) && (opt.v === 'i' || (!opt.v && !latex.replace(/\\[a-zA-Z]+/g, '').replace(IRE, '').replace(/(?<![a-zA-Z])e(?![a-zA-Z])/g, '').match(/[a-zA-Z]/)))) {
+      iVar = ['q', 'w', 'u', 'z'].find(c => !new RegExp('(?<![\\\\a-zA-Z])' + c + '(?![a-zA-Z])').test(latex));
+      if (iVar) { latex = latex.replace(IRE, iVar); if (opt.v === 'i') opt = {...opt, v: iVar, vs: (opt.vs || []).map(x => x === 'i' ? iVar : x)}; }
+    }
     const o1 = {v: opt.v === 'E' ? 'Evar' : opt.v, vs: opt.vs, cond};
     let r;
     try { r = run1(action, latex, o1); }
@@ -1470,6 +1480,7 @@ const Calc = (() => {
       .replace(/(?<!\\(?:operatorname|mathbf|mathrm|text|textbf))\{([a-zA-Z])(\d+)\}/g, '{$1_{$2}}');
     if (r.vars) r.vars = r.vars.map(v => v === 'Evar' ? 'E' : v);
     if (r.v === 'Evar') r.v = 'E';
+    if (iVar) { r.tex = r.tex.replace(new RegExp('(?<![\\\\a-zA-Z])' + iVar + '(?![a-zA-Z])', 'g'), 'i'); if (r.vars) r.vars = r.vars.map(v => v === iVar ? 'i' : v); if (r.v === iVar) r.v = 'i'; }
     // equation systems choose letters with ", x, y" at the end, not with buttons
     if (isSys || latex.includes(';')) delete r.vars;
     return r;
@@ -2086,6 +2097,11 @@ const Calc = (() => {
       rs = numRoots(p, v) || [];
       if (!rs.length) { const f = giacEval('fsolve(' + toG(p) + '=0,' + v + ')');
         if (f) rs = f.replace(/^\[|\]$/g, '').split(',').map(s => s.trim()).filter(s => /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/.test(s)).map(s => String(Number(s))); }
+    }
+    // kertoma kirjaimesta (n! = 120): haetaan kokonaisluvut 0…170
+    if (!rs.length && allVars.length === 1 && /factorial|!/.test(p)) {
+      const at = (e, n) => { try { return Number(nerdamer(e, {[v]: String(n)}).evaluate().text('decimals')); } catch { return NaN; } };
+      for (let n = 0; n <= 170; n++) { const L = at(lhs, n), R = at(rhs, n); if (isFinite(L) && isFinite(R) && Math.abs(L - R) <= 1e-9 * Math.max(1, Math.abs(L), Math.abs(R))) rs.push(String(n)); }
     }
     // pois ratkaisut, jotka eivät toteuta alkuperäistä yhtälöä tai joissa se ei ole määritelty (jako nollalla: (x+1)/(x-1)=3 ei anna x=1)
     if (allVars.length === 1) rs = rs.filter(x => { let n = null; try { n = numeric(x); } catch {} if (n === null || !isFinite(n)) return true;

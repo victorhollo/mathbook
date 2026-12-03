@@ -160,6 +160,7 @@ h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.02; letter-spacing: -.035
 .get h3 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 8px; }
 .get p { margin: 0 0 22px; color: inherit; opacity: .75; max-width: 40ch; }
 
+.get.support.one { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
 footer { border-top: 1px solid var(--ink-2); padding: 34px 0 50px; color: var(--dim); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 footer a { color: var(--dim); }

@@ -17,7 +17,7 @@ const EN = {
   topK: 'Who it’s for', topKp: 'Upper secondary and high school students, for homework and revision. It is not an exam tool.',
   h1: 'The notebook that does <span class="hl">the maths.</span>',
   lead: 'Write a problem like on paper. Laskuvihko <b>converts the units</b>, finds the answer and shows the steps.',
-  tryBtn: 'Try in your browser', macBtn: 'Download for Mac', free: 'Free. Also works on Windows and Chromebook in the browser.',
+  tryBtn: 'Try in your browser', macBtn: 'Download for Mac', 
   kmh: 'km/h works as is', mass: 'Mass', speed: 'Speed',
   stepsH: 'See how the answer is made.',
   stepsP: 'Laskuvihko doesn’t just give the answer. It shows every step and says what was done, so you learn along the way.',
@@ -41,7 +41,12 @@ const EN = {
   getH: 'Start now.',
   macH: 'Mac', macP: 'A real app that works offline. Your files stay on your computer.', macBtn2: 'Download for Mac',
   webH: 'Browser', webP: 'Windows, Chromebook and Mac. Nothing to install, just open and write.', webBtn: 'Open in browser',
-  made: 'Laskuvihko · Made in Finland',
+  made: 'Laskuvihko · Made in Finland', navSup: 'Support',
+  free: 'Free and open source. Also works on Windows and Chromebook in the browser.',
+  supH: 'Free for everyone.', supP: 'No ads, no account, no tracking. Your notebooks stay on your own computer. Laskuvihko is open source, so you can use it freely.',
+  giveH: 'Support development', giveP: 'If Laskuvihko helps you, you can support its development. Donations go to new features and upkeep. Every bit helps.', giveBtn: 'Donate',
+  fbH: 'Feedback', fbP: 'Found a bug or have an idea? Send it straight from the Feedback button in the app, or write on GitHub.', fbBtn: 'Report a bug or suggest a feature',
+  footSup: 'Support', footFb: 'Feedback', footLic: 'Open source (GPL-3.0)',
 };
 const EN_A = {aPlot: 'Graph', aCalc: 'Calculation'};
 const FI_A = {};
@@ -280,3 +285,13 @@ if (matchMedia('(hover: hover)').matches) {
 
 quiet(document);
 applyLang();
+
+// lahjoituslinkki app/links.js:stä; ilman linkkiä lahjoituskortti piiloon ja "Tue" → "Palaute"
+{ const d = typeof LINKS !== 'undefined' && LINKS.donate;
+  if (d) $('#giveBtn').href = d;
+  else {
+    $('#give').remove(); document.querySelector('.get.support').classList.add('one');
+    const f = document.querySelector('footer [data-t=footSup]'); f.nextSibling.remove(); f.remove();
+    FI.navSup = 'Palaute'; EN.navSup = 'Feedback'; applyLang();
+  }
+}

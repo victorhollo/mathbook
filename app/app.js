@@ -949,6 +949,53 @@ function usedAbove(b) {
   return false;
 }
 
+// avaa linkin selaimessa (Mac-sovellus avaa sen oletusselaimessa)
+function openLink(url) {
+  const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+// Palaute: vika / idea / muu → valmiiksi täytetty GitHub-issue tai sähköposti
+function feedbackDialog() {
+  const old = $('#plusdlg'); if (old) old.remove();
+  const b = activeId && byId(activeId), formula = b && b.type === 'math' && b.latex.trim() ? b.latex.trim() : '';
+  const d = document.createElement('div'); d.id = 'plusdlg'; d.className = 'fbdlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  const kinds = [['bug', tr('Vika')], ['idea', tr('Idea')], ['other', tr('Muu')]];
+  d.innerHTML = `<form class="plusbox fbbox"><h2>${tr('Palaute')}</h2>
+    <p class="plusdim">${tr('Löysitkö vian tai keksitkö, mitä Laskuvihkoon pitäisi lisätä? Kaikki palaute luetaan.')}</p>
+    <div class="fbkinds" role="radiogroup">${kinds.map(([k, n], i) => `<label><input type="radio" name="kind" value="${k}"${i ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div>
+    <input class="fbtitle" name="subject" maxlength="120" placeholder="${tr('Otsikko, esim. Integraali antaa väärän vastauksen')}" required>
+    <textarea name="body" rows="6" placeholder="${tr('Kerro tarkemmin. Vikailmoitukseen: mitä kirjoitit, mitä odotit ja mitä tapahtui.')}"></textarea>
+    ${formula ? `<label class="fbcheck"><input type="checkbox" name="formula" checked> ${tr('Liitä kaava')} <code></code></label>` : ''}
+    <label class="fbcheck"><input type="checkbox" name="tech" checked> ${tr('Liitä versio ja selaimen tiedot')}</label>
+    <div class="plusbtns"><button type="button" class="pluslater">${tr('Peruuta')}</button>
+      ${LINKS.email ? `<button type="submit" class="fbsend fbmail" value="mail">${tr('Lähetä sähköpostilla')}</button>` : ''}
+      <button type="submit" class="fbsend" value="github">${tr('Lähetä GitHubiin')}</button></div>
+    <p class="fbnote">${LINKS.email ? tr('GitHub vaatii ilmaisen tilin. Sähköposti toimii ilman tiliä.') : tr('Lähetys avaa GitHubin, jossa viesti on valmiina. Se vaatii ilmaisen GitHub-tilin.')}</p></form>`;
+  if (formula) d.querySelector('.fbcheck code').textContent = formula.length > 60 ? formula.slice(0, 60) + '…' : formula;
+  const f = d.querySelector('form');
+  const close = () => { d.remove(); removeEventListener('keydown', esc, true); };
+  const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  d.addEventListener('pointerdown', e => { if (e.target === d) close(); });
+  d.querySelector('.pluslater').onclick = close;
+  // kirjoitus lomakkeeseen ei saa laukaista sovelluksen pikanäppäimiä
+  d.addEventListener('keydown', e => e.stopPropagation());
+  f.onsubmit = e => {
+    e.preventDefault();
+    const kind = f.kind.value, how = (e.submitter && e.submitter.value) || 'github';
+    const label = {bug: tr('Vika'), idea: tr('Idea'), other: tr('Muu')}[kind];
+    const title = '[' + label + '] ' + f.subject.value.trim();
+    let body = f.body.value.trim();
+    if (f.formula && f.formula.checked) body += '\n\n' + tr('Laskettu kaava') + ':\n```\n' + formula + '\n```';
+    if (f.tech.checked) body += '\n\n---\nLaskuvihko ' + APP_VERSION + (native ? ' (Mac)' : ' (web)') + ' · ' + Kieli.lang + ' · ' + (Calc.deg ? 'DEG' : 'RAD') + '\n' + navigator.userAgent;
+    body = body.slice(0, 6000);
+    if (how === 'mail') openLink('mailto:' + LINKS.email + '?subject=' + encodeURIComponent('Laskuvihko: ' + title) + '&body=' + encodeURIComponent(body));
+    else openLink(LINKS.issues + '?' + new URLSearchParams({title, body, labels: {bug: 'bug', idea: 'enhancement', other: ''}[kind]}).toString().replace(/&labels=$/, ''));
+    close(); flash(tr('Kiitos palautteesta!'));
+  };
+  addEventListener('keydown', esc, true);
+  document.body.appendChild(d); f.subject.focus();
+}
+
 // Plus: ilmaisversiossa välivaiheita rajattu määrä päivässä. on:false = raja ei käytössä (testaus: ?plusdemo=1).
 const Plus = {
   on: false, free: 5, url: 'https://victorhollo.github.io/laskuvihko/#plus',
@@ -1576,6 +1623,8 @@ const commands = {
   theme() { themeMenu(); },
   lang() { langMenu(); },
   os() { osMenu(); },
+  feedback() { feedbackDialog(); },
+  donate() { if (LINKS.donate) openLink(LINKS.donate); },
   search() { searchMenu(); },
   files() {
     const f = $('#files'); f.classList.toggle('show'); const on = f.classList.contains('show');
@@ -1760,6 +1809,8 @@ function restoreRemoved() {
   selectRange(r.items[0].b.id, r.items[r.items.length - 1].b.id);
   flash(tr('Rivit palautettu.'));
 }
+// only the notebook scrolls: if the whole window gets pushed up (focus or scrollIntoView near the bottom), the toolbar slid out of view
+addEventListener('scroll', () => { if ((scrollY || scrollX) && !document.documentElement.classList.contains('shot') && !matchMedia('print').matches) scrollTo(0, 0); });
 let dragY = 0, scrollRaf = 0;
 function autoScroll() {
   scrollRaf = 0;
@@ -1846,6 +1897,7 @@ $('#langbtn span').textContent = Kieli.lang.toUpperCase();
 $('#title').placeholder = tr('Nimetön');
 if (native) post({cmd: 'lang', lang: Kieli.lang});
 if (!native) for (const b of document.querySelectorAll('[title]')) b.title = kb(b.title);
+$('#donatebtn').hidden = !LINKS.donate;
 if (native) $('#osbtn').remove(); else $('#osbtn').textContent = isMac ? 'Mac' : 'Windows';
 if (native) { doc = blank(); render(); post({cmd: 'ready'}); }
 else {

@@ -38,6 +38,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
 body{display:flex;flex-direction:column}
+html:not(.shot){overflow:hidden}html:not(.shot) body{position:fixed;inset:0;overflow:hidden;overflow:clip}
 #toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--hair);-webkit-user-select:none;user-select:none}
 .group{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--tint)}
 button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--btn);padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
@@ -132,7 +133,7 @@ html body #mathlive-suggestion-popover .ML__popover__command{font-size:18px;colo
 html body #mathlive-suggestion-popover .ML__popover__keybinding{font-size:11px;opacity:.6}
 @media print{
   @page{margin:16mm}
-  html,body{background:#fff;height:auto;display:block}
+  html,body,html:not(.shot),html:not(.shot) body{background:#fff;height:auto;display:block;overflow:visible;position:static}
   #toast,#toolbar,#palette,.kind,.grip,.vars,.fn button,.range,.addfn{display:none!important}
   main,#scroll{display:block;overflow:visible;padding:0}
   #page{border:0;padding:0;max-width:none;border-radius:0}
@@ -392,5 +393,25 @@ math-field.wrap{flex:1 1 100%}
 .plusbtns button{background:none;color:var(--ink);opacity:.7}
 .plusbtns a{background:var(--ink);color:var(--paper)}
 .plusbtns a:focus-visible,.plusbtns button:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+/* Palaute-ikkuna (käyttää Plus-ikkunan pohjaa) */
+.fbbox{width:min(520px,calc(100vw - 32px))}
+.fbbox input.fbtitle,.fbbox textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0}
+.fbbox textarea{resize:vertical;min-height:110px;line-height:1.45}
+.fbbox input.fbtitle:focus,.fbbox textarea:focus{outline:3px solid var(--tint);outline-offset:0}
+.fbkinds{display:flex;gap:6px;margin-top:12px}
+.fbkinds label{cursor:pointer}
+.fbkinds input{position:absolute;opacity:0;pointer-events:none}
+.fbkinds span{display:inline-block;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
+.fbkinds input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fbkinds input:focus-visible+span{outline:3px solid var(--tint);outline-offset:2px}
+.fbcheck{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;opacity:.85;cursor:pointer;min-width:0}
+.fbcheck code{font-size:12px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fbbox .plusbtns{flex-wrap:wrap}
+.fbbox .fbsend{background:var(--ink);color:var(--paper);opacity:1}
+.fbbox .fbsend.fbmail{background:none;color:var(--ink);border:1px solid var(--line)}
+.fbnote{font-size:12.5px!important;opacity:.55;margin:12px 0 0!important;text-align:right}
+#donatebtn{display:inline-flex;align-items:center;gap:5px}
+#donatebtn[hidden]{display:none}
+#donatebtn svg{color:#e11d48}
 @keyframes plusfade{from{opacity:0}}@keyframes pluspop{from{opacity:0;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){#plusdlg,.plusbox{animation:none}}

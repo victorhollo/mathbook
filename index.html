@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="app/vendor/nerdamer.min.js"></script>
 <script src="app/vendor/mathlive.min.js"></script>
+<script src="app/links.js"></script>
 <script src="app/kieli.js"></script>
 <script src="app/kielet/en.js"></script>
 <script src="app/calc.js"></script>
@@ -33,6 +34,7 @@
     <a href="#vaiheet" data-t="navTry">Kokeile</a>
     <a href="#piirros" data-t="navDraw">Piirros</a>
     <a href="#lataa" data-t="navGet">Lataa</a>
+    <a href="#tue" data-t="navSup">Tue</a>
     <button class="lang" id="lang" aria-label="Vaihda kieli / Change language"><span data-l="fi">FI</span> / <span data-l="en">EN</span></button>
   </div>
 </nav>
@@ -46,7 +48,7 @@
       <a class="btn main" href="app/" data-t="tryBtn">Kokeile selaimessa</a>
       <a class="btn alt" href="https://github.com/victorhollo/laskuvihko/releases/latest" data-t="macBtn">Lataa Macille</a>
     </div>
-    <p class="small" data-t="free">Ilmainen. Toimii myös Windowsilla ja Chromebookilla selaimessa.</p>
+    <p class="small" data-t="free">Ilmainen ja avointa lähdekoodia. Toimii myös Windowsilla ja Chromebookilla selaimessa.</p>
   </div>
   <div class="stage">
     <div class="page" id="heroPage">
@@ -187,12 +189,31 @@
     </div>
   </div>
 </section>
+
+<section class="block" id="tue">
+  <div class="wrap">
+    <h2 data-t="supH">Ilmainen kaikille.</h2>
+    <p class="say" data-t="supP">Ei mainoksia, ei tiliä eikä seurantaa. Vihkosi pysyvät omalla koneellasi. Laskuvihko on avointa lähdekoodia, joten sitä saa käyttää vapaasti.</p>
+    <div class="get support">
+      <div class="mac give" id="give">
+        <h3 data-t="giveH">Tue kehitystä</h3>
+        <p data-t="giveP">Jos Laskuvihko auttaa sinua, voit tukea sen kehitystä. Lahjoitukset menevät uusiin ominaisuuksiin ja ylläpitoon. Pienikin summa auttaa.</p>
+        <a class="btn main" id="giveBtn" href="#" target="_blank" rel="noopener" data-t="giveBtn">Lahjoita</a>
+      </div>
+      <div class="web">
+        <h3 data-t="fbH">Palaute</h3>
+        <p data-t="fbP">Löysitkö vian tai keksitkö, mitä pitäisi lisätä? Sovelluksen Palaute-napista lähetät viestin suoraan, tai kirjoita GitHubiin.</p>
+        <a class="btn alt" id="fbBtn" href="https://github.com/victorhollo/laskuvihko/issues/new/choose" target="_blank" rel="noopener" data-t="fbBtn">Ilmoita viasta tai ehdota</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <span data-t="made">Laskuvihko · Tehty Suomessa</span>
-    <a href="https://github.com/victorhollo/laskuvihko">GitHub</a>
+    <span class="foot-links"><a href="#tue" data-t="footSup">Tue</a> · <a href="https://github.com/victorhollo/laskuvihko/issues/new/choose" target="_blank" rel="noopener" data-t="footFb">Palaute</a> · <a href="https://github.com/victorhollo/laskuvihko">GitHub</a> · <a href="https://github.com/victorhollo/laskuvihko/blob/main/LICENSE" data-t="footLic">Avoin lähdekoodi (GPL-3.0)</a></span>
   </div>
 </footer>
 

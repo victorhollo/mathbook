@@ -1,0 +1,18 @@
+name: Vikailmoitus / Bug report
+description: Jokin ei toimi oikein / Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Mitä tapahtui? / What happened?
+      description: Mitä kirjoitit, mitä odotit ja mitä tuli? / What did you type, what did you expect, what happened?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Kaava / Formula
+      placeholder: esim. 2x+3=7
+  - type: dropdown
+    attributes:
+      label: Missä? / Where?
+      options: [Selain / Browser, Mac-sovellus / Mac app]
