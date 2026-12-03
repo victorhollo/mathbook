@@ -1,26 +1,26 @@
-# Laskuvihko
+# Mathbook
 
-Laskuvihko on ilmainen matematiikan ja fysiikan vihko: kirjoita tekstiä ja kaavoja samaan dokumenttiin, laske, ratkaise yhtälöitä, piirrä kuvaajia ja käytä kaavastoa. Toimii selaimessa ja Macilla. Ei mainoksia, ei tiliä, ei seurantaa – vihkosi pysyvät omalla koneellasi.
+Mathbook on ilmainen matematiikan ja fysiikan vihko: kirjoita tekstiä ja kaavoja samaan dokumenttiin, laske, ratkaise yhtälöitä, piirrä kuvaajia ja käytä kaavastoa. Toimii selaimessa ja Macilla. Ei mainoksia, ei tiliä, ei seurantaa – vihkosi pysyvät omalla koneellasi.
 
-*Laskuvihko is a free maths & physics notebook for the browser and Mac. Write text and formulas together, calculate, solve equations, draw graphs. No ads, no account, no tracking. Available in Finnish and English.*
+*Mathbook is a free maths & physics notebook for the browser and Mac. Write text and formulas together, calculate, solve equations, draw graphs. No ads, no account, no tracking. Available in Finnish and English.*
 
-- **Kotisivu / Website:** https://victorhollo.github.io/laskuvihko/
-- **Käytä selaimessa / Open in browser:** https://victorhollo.github.io/laskuvihko/app/
-- **Mac-sovellus / Mac app:** [Releases](https://github.com/victorhollo/laskuvihko/releases/latest)
+- **Kotisivu / Website:** https://victorhollo.github.io/mathbook/
+- **Käytä selaimessa / Open in browser:** https://victorhollo.github.io/mathbook/app/
+- **Mac-sovellus / Mac app:** [Releases](https://github.com/victorhollo/mathbook/releases/latest)
 
 ## Palaute / Feedback
 
-Löysitkö vian tai onko sinulla idea? Paina sovelluksessa **Palaute**-nappia tai [avaa issue](https://github.com/victorhollo/laskuvihko/issues/new/choose).
+Löysitkö vian tai onko sinulla idea? Paina sovelluksessa **Palaute**-nappia tai [avaa issue](https://github.com/victorhollo/mathbook/issues/new/choose).
 
-*Found a bug or have an idea? Use the **Feedback** button in the app or [open an issue](https://github.com/victorhollo/laskuvihko/issues/new/choose).*
+*Found a bug or have an idea? Use the **Feedback** button in the app or [open an issue](https://github.com/victorhollo/mathbook/issues/new/choose).*
 
 ## Tue kehitystä / Support
 
-Laskuvihko on ilmainen kaikille. Jos se auttaa sinua, voit tukea kehitystä sovelluksen tai kotisivun **Tue**-napista.
+Mathbook on ilmainen kaikille. Jos se auttaa sinua, voit tukea kehitystä sovelluksen tai kotisivun **Tue**-napista.
 
 ## Lisenssi / License
 
-Laskuvihko on avointa lähdekoodia [GPL-3.0](LICENSE)-lisenssillä.
+Mathbook on avointa lähdekoodia [GPL-3.0](LICENSE)-lisenssillä.
 
 Käytetyt kirjastot / Third-party components:
 

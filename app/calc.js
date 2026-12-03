@@ -1,4 +1,4 @@
-// Laskuvihko: LaTeX (MathLive) -> nerdamer, and the calculations.
+// Mathbook: LaTeX (MathLive) -> nerdamer, and the calculations.
 const Calc = (() => {
   const FUNCS = {sin:1,cos:1,tan:1,cot:1,arcsin:'asin',arccos:'acos',arctan:'atan',sinh:1,cosh:1,tanh:1,
     ln:'log',lg:'log10',log:'log10',exp:1,abs:1,sqrt:1,max:1,min:1,sgn:'sign',sign:1,floor:1,ceil:1,round:1,erf:1,

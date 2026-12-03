@@ -5,7 +5,7 @@ const F = 'Fysiikka';
 aihe(F, 'Suureet, yksiköt ja tarkkuus', R`
 <p>Suure = lukuarvo · yksikkö, esim. \(m=2{,}5\ \text{kg}\). Laske SI-yksiköillä, niin vastaus tulee SI-yksikössä.</p>
 <p><b>Tarkkuus:</b> kerto- ja jakolaskussa vastauksessa on yhtä monta merkitsevää numeroa kuin epätarkimmassa lähtöarvossa. Yhteen- ja vähennyslaskussa ratkaisee epätarkin desimaali. Pyöristä vasta lopussa.</p>
-<p>Laskuvihossa yksikkö aloitetaan lainausmerkillä: <b>5"kg</b>. Muunnos: <b>72"km/"h -> "m/"s</b>.</p>`, [
+<p>Mathbookissa yksikkö aloitetaan lainausmerkillä: <b>5"kg</b>. Muunnos: <b>72"km/"h -> "m/"s</b>.</p>`, [
   ['Tiheys', R`\rho=\frac{m}{V}`, 'ρ tiheys (kg/m³), m massa, V tilavuus'],
   ['Keskiarvo ja virhe', R`\Delta x=\frac{x_{\max}-x_{\min}}{2}`, 'mittaustuloksen vaihteluvälin puolikas'],
   ['Suhteellinen virhe', R`\frac{\Delta x}{x}\cdot100\,\%`, ''],

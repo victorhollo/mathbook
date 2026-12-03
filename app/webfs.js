@@ -4,8 +4,8 @@
 const WebFS = (() => {
   const inMac = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native);
   const ok = !inMac && 'showSaveFilePicker' in window && 'showDirectoryPicker' in window && 'indexedDB' in window;
-  const EXT = '.laskuvihko';
-  const types = [{description: 'Laskuvihko', accept: {'application/json': [EXT, '.json']}}];
+  const EXT = '.mathbook', OLD = '.laskuvihko';  // vanhat vihkot aukeavat yhä
+  const types = [{description: 'Mathbook', accept: {'application/json': [EXT, OLD, '.json']}}];
   let cur = null, folder = null, byPath = {}, starting = null;
   const base = n => n.replace(/\.[^.]+$/, '');
 
@@ -40,7 +40,7 @@ const WebFS = (() => {
       for await (const [n, h] of dir.entries()) {
         if (list.length >= 300) return;
         if (h.kind === 'directory') { if (depth < 3 && !n.startsWith('.')) await walk(h, pre + n + '/', depth + 1); continue; }
-        if (!n.endsWith(EXT)) continue;
+        if (!n.endsWith(EXT) && !n.endsWith(OLD)) continue;
         try {
           const f = await h.getFile(), d = JSON.parse(await f.text());
           if (!Array.isArray(d.blocks)) continue;

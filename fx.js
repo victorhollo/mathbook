@@ -5,8 +5,8 @@
 
   // sovelluskuva ja sen kuvaus kielen mukaan
   const img = document.getElementById('shotImg');
-  const ALT = {fi: img.alt, en: 'The Laskuvihko app: a physics problem with acceleration and distance calculated with units, and an equation solved step by step'};
-  const dimg = document.getElementById('drawImg'), DALT = {fi: dimg ? dimg.alt : '', en: 'The Laskuvihko drawing tool: a right triangle with sides 3 m, 4 m and 5 m and its angles shown in the figure, and the measurements moved into calculation rows'};
+  const ALT = {fi: img.alt, en: 'The Mathbook app: a physics problem with acceleration and distance calculated with units, and an equation solved step by step'};
+  const dimg = document.getElementById('drawImg'), DALT = {fi: dimg ? dimg.alt : '', en: 'The Mathbook drawing tool: a right triangle with sides 3 m, 4 m and 5 m and its angles shown in the figure, and the measurements moved into calculation rows'};
   const shot = () => { const l = root.lang === 'en' ? 'en' : 'fi'; const src = `kuvat/sovellus-${l}.png`; if (!img.src.endsWith(src)) img.src = src; img.alt = ALT[l];
     const d = document.getElementById('drawImg'), ds = `kuvat/piirros-${l}.png`; if (d) { if (!d.src.endsWith(ds)) d.src = ds; d.alt = DALT[l]; } };
   new MutationObserver(shot).observe(root, {attributes: true, attributeFilter: ['lang']}); shot();

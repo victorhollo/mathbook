@@ -1,4 +1,4 @@
-// Laskuvihko-sivun toiminta: kielet ja demot. Kaikki laskut tekee sovelluksen oma calc.js.
+// Mathbook-sivun toiminta: kielet ja demot. Kaikki laskut tekee sovelluksen oma calc.js.
 MathfieldElement.fontsDirectory = './fonts';
 const $ = s => document.querySelector(s), U = Live.U;
 const en = () => Kieli.lang === 'en';
@@ -10,20 +10,20 @@ const thou = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, en() ? ',' : ' ');
 // ---------- kielet ----------
 const EN = {
   navTry: 'Try it', navGet: 'Download', navLook: 'The app', navDraw: 'Drawing',
-  showH: 'This is what it looks like.', showP: 'The problem, the calculation and the steps on one page. Blue is what Laskuvihko worked out.',
-  topH: 'What can you calculate with Laskuvihko?',
+  showH: 'This is what it looks like.', showP: 'The problem, the calculation and the steps on one page. Blue is what Mathbook worked out.',
+  topH: 'What can you calculate with Mathbook?',
   topM: 'Maths', topMp: 'Solving equations step by step, quadratic equations, systems of equations, trigonometric equations, derivatives, integrals, limits, vectors, matrices, statistics and function graphs.',
   topF: 'Physics', topFp: 'Calculations with units: unit conversions (km/h and m/s, °C and K, kJ and J), solving a formula for the quantity you need, motion, forces, energy, heat and electricity. The formula sheet is always next to you.',
   topK: 'Who it’s for', topKp: 'Upper secondary and high school students, for homework and revision. It is not an exam tool.',
   h1: 'The notebook that does <span class="hl">the maths.</span>',
-  lead: 'Write a problem like on paper. Laskuvihko <b>converts the units</b>, finds the answer and shows the steps.',
+  lead: 'Write a problem like on paper. Mathbook <b>converts the units</b>, finds the answer and shows the steps.',
   tryBtn: 'Try in your browser', macBtn: 'Download for Mac', 
   kmh: 'km/h works as is', mass: 'Mass', speed: 'Speed',
   stepsH: 'See how the answer is made.',
-  stepsP: 'Laskuvihko doesn’t just give the answer. It shows every step and says what was done, so you learn along the way.',
+  stepsP: 'Mathbook doesn’t just give the answer. It shows every step and says what was done, so you learn along the way.',
   stepAll: 'Show all', stepNext: 'Next step',
   drawH: 'Draw the figure. The measurements come along.',
-  drawP: 'Draw a triangle, a circle or a force diagram straight into the notebook. Laskuvihko measures the sides and angles for you, and one button moves them into your calculation.',
+  drawP: 'Draw a triangle, a circle or a force diagram straight into the notebook. Mathbook measures the sides and angles for you, and one button moves them into your calculation.',
   draw1: 'Pen, lines, arrows, triangles, circles, arcs and a coordinate system',
   draw2: 'Lengths and angles are shown in the figure',
   draw3: 'Corners snap to the grid, so the drawing stays neat',
@@ -31,7 +31,7 @@ const EN = {
   graphP: 'Move the coefficients. The parabola changes at once, and the zeros are solved right away.',
   zeros: 'Zeros',
   unitsH: 'Units stay with the numbers.',
-  unitsP: 'Type a calculation with units or pick an example. Laskuvihko converts and simplifies them for you.',
+  unitsP: 'Type a calculation with units or pick an example. Mathbook converts and simplifies them for you.',
   wholeH: 'The whole problem on one page.',
   wholeP: 'Text, formulas, graphs, drawings and pictures in the same notebook. When you’re done, hand it in as a PDF.',
   f1b: 'Formula sheet', f1s: '315 maths and physics formulas, searchable',
@@ -41,17 +41,17 @@ const EN = {
   getH: 'Start now.',
   macH: 'Mac', macP: 'A real app that works offline. Your files stay on your computer.', macBtn2: 'Download for Mac',
   webH: 'Browser', webP: 'Windows, Chromebook and Mac. Nothing to install, just open and write.', webBtn: 'Open in browser',
-  made: 'Laskuvihko · Made in Finland', navSup: 'Support',
+  made: 'Mathbook · Made in Finland', navSup: 'Support',
   free: 'Free and open source. Also works on Windows and Chromebook in the browser.',
-  supH: 'Free for everyone.', supP: 'No ads, no account, no tracking. Your notebooks stay on your own computer. Laskuvihko is open source, so you can use it freely.',
-  giveH: 'Support development', giveP: 'If Laskuvihko helps you, you can support its development. Donations go to new features and upkeep. Every bit helps.', giveBtn: 'Donate',
+  supH: 'Free for everyone.', supP: 'No ads, no account, no tracking. Your notebooks stay on your own computer. Mathbook is open source, so you can use it freely.',
+  giveH: 'Support development', giveP: 'If Mathbook helps you, you can support its development. Donations go to new features and upkeep. Every bit helps.', giveBtn: 'Donate',
   fbH: 'Feedback', fbP: 'Found a bug or have an idea? Send it straight from the Feedback button in the app, or write on GitHub.', fbBtn: 'Report a bug or suggest a feature',
   footSup: 'Support', footFb: 'Feedback', footLic: 'Open source (GPL-3.0)',
 };
 const EN_A = {aPlot: 'Graph', aCalc: 'Calculation'};
 const FI_A = {};
 document.querySelectorAll('[data-a]').forEach(el => { FI_A[el.dataset.a] = el.getAttribute('aria-label'); });
-const TITLE = {fi: document.title, en: 'Laskuvihko – the notebook that does the maths'};
+const TITLE = {fi: document.title, en: 'Mathbook – the notebook that does the maths'};
 const FI = {};
 document.querySelectorAll('[data-t]').forEach(el => { FI[el.dataset.t] = el.innerHTML; });
 const redraw = [];

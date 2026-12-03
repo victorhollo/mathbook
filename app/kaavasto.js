@@ -1,4 +1,4 @@
-// Kaavasto: Laskuvihon oma kaava-, teoria- ja taulukkokokoelma sivupaneelissa.
+// Kaavasto: Mathbookin oma kaava-, teoria- ja taulukkokokoelma sivupaneelissa.
 // Sisältö on kirjoitettu itse (kaavasto-*.js). Kaavan klikkaus kirjoittaa sen aktiiviselle riville (insertLatex app.js).
 const R = String.raw;
 const KAAVASTO = {Matematiikka: [], Fysiikka: [], Taulukot: []};

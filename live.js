@@ -1,4 +1,4 @@
-// Sivun demot laskevat Laskuvihkon omalla laskimella (app/calc.js).
+// Sivun demot laskevat Mathbookin omalla laskimella (app/calc.js).
 const Live = (() => {
   const U = u => `\\operatorname{\\mathbf{${u}}}`;
   // pyöristää pitkät desimaalit kahteen ja siistii vastauksen

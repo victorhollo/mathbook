@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laskuvihko – matikan ja fysiikan laskin lukioon: välivaiheet, yksiköt ja kuvaajat</title>
-<meta name="description" content="Laskuvihko on lukion matematiikan ja fysiikan vihko, joka laskee. Yhtälön ratkaisu välivaiheineen, yksikkömuunnokset, kuvaajat, derivaatat ja integraalit. Ilmainen selaimessa ja Macilla.">
-<meta property="og:title" content="Laskuvihko – vihko, joka osaa laskea">
+<title>Mathbook – matikan ja fysiikan laskin lukioon: välivaiheet, yksiköt ja kuvaajat</title>
+<meta name="description" content="Mathbook on lukion matematiikan ja fysiikan vihko, joka laskee. Yhtälön ratkaisu välivaiheineen, yksikkömuunnokset, kuvaajat, derivaatat ja integraalit. Ilmainen selaimessa ja Macilla.">
+<meta property="og:title" content="Mathbook – vihko, joka osaa laskea">
 <meta property="og:description" content="Lukion matikan ja fysiikan tehtävät yhteen vihkoon: välivaiheet, yksiköt, kuvaajat ja PDF.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="kuvat/sovellus-fi.png">
@@ -28,7 +28,7 @@
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav>
-  <a class="brand" href="#"><img src="app/icon-192.png" alt="">Laskuvihko</a>
+  <a class="brand" href="#"><img src="app/icon-192.png" alt="">Mathbook</a>
   <div class="links">
     <a href="#sovellus" data-t="navLook">Sovellus</a>
     <a href="#vaiheet" data-t="navTry">Kokeile</a>
@@ -43,10 +43,10 @@
 <header class="wrap hero">
   <div>
     <h1 data-t="h1">Vihko, joka osaa <span class="hl">laskea.</span></h1>
-    <p class="lead" data-t="lead">Kirjoita tehtävä kuin paperille. Laskuvihko <b>muuntaa yksiköt</b>, laskee vastauksen ja näyttää välivaiheet.</p>
+    <p class="lead" data-t="lead">Kirjoita tehtävä kuin paperille. Mathbook <b>muuntaa yksiköt</b>, laskee vastauksen ja näyttää välivaiheet.</p>
     <div class="cta">
       <a class="btn main" href="app/" data-t="tryBtn">Kokeile selaimessa</a>
-      <a class="btn alt" href="https://github.com/victorhollo/laskuvihko/releases/latest" data-t="macBtn">Lataa Macille</a>
+      <a class="btn alt" href="https://github.com/victorhollo/mathbook/releases/latest" data-t="macBtn">Lataa Macille</a>
     </div>
     <p class="small" data-t="free">Ilmainen ja avointa lähdekoodia. Toimii myös Windowsilla ja Chromebookilla selaimessa.</p>
   </div>
@@ -71,17 +71,17 @@
 <section class="block show" id="sovellus">
   <div class="wrap center">
     <h2 data-t="showH">Tältä se näyttää.</h2>
-    <p class="say" data-t="showP">Tehtävänanto, lasku ja välivaiheet samalla sivulla. Sininen on Laskuvihkon laskema.</p>
+    <p class="say" data-t="showP">Tehtävänanto, lasku ja välivaiheet samalla sivulla. Sininen on Mathbookin laskema.</p>
   </div>
   <div class="wrap">
-    <div class="shot"><img id="shotImg" src="kuvat/sovellus-fi.png" width="2720" height="1800" loading="lazy" alt="Laskuvihko-sovellus: fysiikan tehtävä, jossa kiihtyvyys ja matka on laskettu yksiköineen, ja yhtälö ratkaistu välivaiheineen"></div>
+    <div class="shot"><img id="shotImg" src="kuvat/sovellus-fi.png" width="2720" height="1800" loading="lazy" alt="Mathbook-sovellus: fysiikan tehtävä, jossa kiihtyvyys ja matka on laskettu yksiköineen, ja yhtälö ratkaistu välivaiheineen"></div>
   </div>
 </section>
 <section class="block" id="vaiheet">
   <div class="wrap split">
     <div>
       <h2 data-t="stepsH">Näe, miten vastaus syntyy.</h2>
-      <p class="say" data-t="stepsP">Laskuvihko ei anna pelkkää vastausta. Se näyttää jokaisen välivaiheen ja kertoo, mitä siinä tehtiin, joten opit samalla.</p>
+      <p class="say" data-t="stepsP">Mathbook ei anna pelkkää vastausta. Se näyttää jokaisen välivaiheen ja kertoo, mitä siinä tehtiin, joten opit samalla.</p>
       <div class="chips" id="eqChips"></div>
     </div>
     <div class="page steps">
@@ -118,21 +118,21 @@
   <div class="wrap drawsec">
     <div>
       <h2 data-t="drawH">Piirrä kuvio. Mitat tulevat mukaan.</h2>
-      <p class="say" data-t="drawP">Piirrä kolmio, ympyrä tai voimakuvio suoraan vihkoon. Laskuvihko mittaa sivut ja kulmat itse, ja yhdellä napilla mitat siirtyvät laskuun.</p>
+      <p class="say" data-t="drawP">Piirrä kolmio, ympyrä tai voimakuvio suoraan vihkoon. Mathbook mittaa sivut ja kulmat itse, ja yhdellä napilla mitat siirtyvät laskuun.</p>
       <ul class="ticks">
         <li data-t="draw1">Kynä, janat, nuolet, kolmiot, ympyrät, kaaret ja koordinaatisto</li>
         <li data-t="draw2">Pituudet ja kulmat näkyvät kuviossa valmiiksi</li>
         <li data-t="draw3">Kärjet tarttuvat ruudukkoon, joten kuvasta tulee siisti</li>
       </ul>
     </div>
-    <div class="drawpic"><img id="drawImg" src="kuvat/piirros-fi.png" width="1640" height="2010" loading="lazy" alt="Laskuvihkon piirtotyökalu: suorakulmainen kolmio, jonka sivut 3 m, 4 m ja 5 m sekä kulmat näkyvät kuviossa, ja mitat siirrettynä laskuriveiksi"></div>
+    <div class="drawpic"><img id="drawImg" src="kuvat/piirros-fi.png" width="1640" height="2010" loading="lazy" alt="Mathbookin piirtotyökalu: suorakulmainen kolmio, jonka sivut 3 m, 4 m ja 5 m sekä kulmat näkyvät kuviossa, ja mitat siirrettynä laskuriveiksi"></div>
   </div>
 </section>
 
 <section class="block" id="yksikot">
   <div class="wrap center">
     <h2 data-t="unitsH">Yksiköt kulkevat mukana.</h2>
-    <p class="say" data-t="unitsP">Kirjoita lasku yksiköineen tai valitse esimerkki. Laskuvihko muuntaa ja sieventää ne itse.</p>
+    <p class="say" data-t="unitsP">Kirjoita lasku yksiköineen tai valitse esimerkki. Mathbook muuntaa ja sieventää ne itse.</p>
     <div class="chips" id="unitChips"></div>
   </div>
   <div class="wrap">
@@ -163,7 +163,7 @@
 
 <section class="block" id="aiheet">
   <div class="wrap">
-    <h2 data-t="topH">Mitä Laskuvihkolla voi laskea?</h2>
+    <h2 data-t="topH">Mitä Mathbookilla voi laskea?</h2>
     <div class="topics">
       <div><h3 data-t="topM">Matematiikka</h3><p data-t="topMp">Yhtälön ratkaisu välivaiheineen, toisen asteen yhtälö, yhtälöryhmät, trigonometriset yhtälöt, derivaatta, integraali, raja-arvo, vektorit, matriisit, tilastot ja funktion kuvaaja.</p></div>
       <div><h3 data-t="topF">Fysiikka</h3><p data-t="topFp">Laskut yksiköineen: yksikkömuunnokset (km/h ja m/s, °C ja K, kJ ja J), kaavan ratkaisu halutun suureen suhteen, liike, voimat, energia, lämpö ja sähkö. Kaavasto on aina vieressä.</p></div>
@@ -179,7 +179,7 @@
       <div class="mac">
         <h3 data-t="macH">Mac</h3>
         <p data-t="macP">Oma sovellus, toimii ilman nettiä. Tiedostot tallentuvat koneellesi.</p>
-        <a class="btn main" href="https://github.com/victorhollo/laskuvihko/releases/latest" data-t="macBtn2">Lataa Macille</a>
+        <a class="btn main" href="https://github.com/victorhollo/mathbook/releases/latest" data-t="macBtn2">Lataa Macille</a>
       </div>
       <div class="web">
         <h3 data-t="webH">Selain</h3>
@@ -193,17 +193,17 @@
 <section class="block" id="tue">
   <div class="wrap">
     <h2 data-t="supH">Ilmainen kaikille.</h2>
-    <p class="say" data-t="supP">Ei mainoksia, ei tiliä eikä seurantaa. Vihkosi pysyvät omalla koneellasi. Laskuvihko on avointa lähdekoodia, joten sitä saa käyttää vapaasti.</p>
+    <p class="say" data-t="supP">Ei mainoksia, ei tiliä eikä seurantaa. Vihkosi pysyvät omalla koneellasi. Mathbook on avointa lähdekoodia, joten sitä saa käyttää vapaasti.</p>
     <div class="get support">
       <div class="mac give" id="give">
         <h3 data-t="giveH">Tue kehitystä</h3>
-        <p data-t="giveP">Jos Laskuvihko auttaa sinua, voit tukea sen kehitystä. Lahjoitukset menevät uusiin ominaisuuksiin ja ylläpitoon. Pienikin summa auttaa.</p>
+        <p data-t="giveP">Jos Mathbook auttaa sinua, voit tukea sen kehitystä. Lahjoitukset menevät uusiin ominaisuuksiin ja ylläpitoon. Pienikin summa auttaa.</p>
         <a class="btn main" id="giveBtn" href="#" target="_blank" rel="noopener" data-t="giveBtn">Lahjoita</a>
       </div>
       <div class="web">
         <h3 data-t="fbH">Palaute</h3>
         <p data-t="fbP">Löysitkö vian tai keksitkö, mitä pitäisi lisätä? Sovelluksen Palaute-napista lähetät viestin suoraan, tai kirjoita GitHubiin.</p>
-        <a class="btn alt" id="fbBtn" href="https://github.com/victorhollo/laskuvihko/issues/new/choose" target="_blank" rel="noopener" data-t="fbBtn">Ilmoita viasta tai ehdota</a>
+        <a class="btn alt" id="fbBtn" href="https://github.com/victorhollo/mathbook/issues/new/choose" target="_blank" rel="noopener" data-t="fbBtn">Ilmoita viasta tai ehdota</a>
       </div>
     </div>
   </div>
@@ -212,8 +212,8 @@
 
 <footer>
   <div class="wrap">
-    <span data-t="made">Laskuvihko · Tehty Suomessa</span>
-    <span class="foot-links"><a href="#tue" data-t="footSup">Tue</a> · <a href="https://github.com/victorhollo/laskuvihko/issues/new/choose" target="_blank" rel="noopener" data-t="footFb">Palaute</a> · <a href="https://github.com/victorhollo/laskuvihko">GitHub</a> · <a href="https://github.com/victorhollo/laskuvihko/blob/main/LICENSE" data-t="footLic">Avoin lähdekoodi (GPL-3.0)</a></span>
+    <span data-t="made">Mathbook · Tehty Suomessa</span>
+    <span class="foot-links"><a href="#tue" data-t="footSup">Tue</a> · <a href="https://github.com/victorhollo/mathbook/issues/new/choose" target="_blank" rel="noopener" data-t="footFb">Palaute</a> · <a href="https://github.com/victorhollo/mathbook">GitHub</a> · <a href="https://github.com/victorhollo/mathbook/blob/main/LICENSE" data-t="footLic">Avoin lähdekoodi (GPL-3.0)</a></span>
   </div>
 </footer>
 

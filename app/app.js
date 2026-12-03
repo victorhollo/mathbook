@@ -1,4 +1,4 @@
-// Laskuvihko main app: document of text, formula and graph rows.
+// Mathbook main app: document of text, formula and graph rows.
 MathfieldElement.fontsDirectory = './fonts';
 MathfieldElement.soundsDirectory = null;
 MathfieldElement.decimalSeparator = Kieli.pilkku ? ',' : '.';
@@ -961,7 +961,7 @@ function feedbackDialog() {
   const d = document.createElement('div'); d.id = 'plusdlg'; d.className = 'fbdlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
   const kinds = [['bug', tr('Vika')], ['idea', tr('Idea')], ['other', tr('Muu')]];
   d.innerHTML = `<form class="plusbox fbbox"><h2>${tr('Palaute')}</h2>
-    <p class="plusdim">${tr('Löysitkö vian tai keksitkö, mitä Laskuvihkoon pitäisi lisätä? Kaikki palaute luetaan.')}</p>
+    <p class="plusdim">${tr('Löysitkö vian tai keksitkö, mitä Mathbookiin pitäisi lisätä? Kaikki palaute luetaan.')}</p>
     <div class="fbkinds" role="radiogroup">${kinds.map(([k, n], i) => `<label><input type="radio" name="kind" value="${k}"${i ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div>
     <input class="fbtitle" name="subject" maxlength="120" placeholder="${tr('Otsikko, esim. Integraali antaa väärän vastauksen')}" required>
     <textarea name="body" rows="6" placeholder="${tr('Kerro tarkemmin. Vikailmoitukseen: mitä kirjoitit, mitä odotit ja mitä tapahtui.')}"></textarea>
@@ -986,9 +986,9 @@ function feedbackDialog() {
     const title = '[' + label + '] ' + f.subject.value.trim();
     let body = f.body.value.trim();
     if (f.formula && f.formula.checked) body += '\n\n' + tr('Laskettu kaava') + ':\n```\n' + formula + '\n```';
-    if (f.tech.checked) body += '\n\n---\nLaskuvihko ' + APP_VERSION + (native ? ' (Mac)' : ' (web)') + ' · ' + Kieli.lang + ' · ' + (Calc.deg ? 'DEG' : 'RAD') + '\n' + navigator.userAgent;
+    if (f.tech.checked) body += '\n\n---\nMathbook ' + APP_VERSION + (native ? ' (Mac)' : ' (web)') + ' · ' + Kieli.lang + ' · ' + (Calc.deg ? 'DEG' : 'RAD') + '\n' + navigator.userAgent;
     body = body.slice(0, 6000);
-    if (how === 'mail') openLink('mailto:' + LINKS.email + '?subject=' + encodeURIComponent('Laskuvihko: ' + title) + '&body=' + encodeURIComponent(body));
+    if (how === 'mail') openLink('mailto:' + LINKS.email + '?subject=' + encodeURIComponent('Mathbook: ' + title) + '&body=' + encodeURIComponent(body));
     else openLink(LINKS.issues + '?' + new URLSearchParams({title, body, labels: {bug: 'bug', idea: 'enhancement', other: ''}[kind]}).toString().replace(/&labels=$/, ''));
     close(); flash(tr('Kiitos palautteesta!'));
   };
@@ -998,7 +998,7 @@ function feedbackDialog() {
 
 // Plus: ilmaisversiossa välivaiheita rajattu määrä päivässä. on:false = raja ei käytössä (testaus: ?plusdemo=1).
 const Plus = {
-  on: false, free: 5, url: 'https://victorhollo.github.io/laskuvihko/#plus',
+  on: false, free: 5, url: 'https://victorhollo.github.io/mathbook/#plus',
   active() { return this.on || /[?&]plusdemo=1/.test(location.search); },
   day() { return new Date().toISOString().slice(0, 10); },
   used() { try { const d = JSON.parse(localStorage.getItem('plusSteps') || '{}'); return d.day === this.day() ? d.n || 0 : 0; } catch { return 0; } },
@@ -1017,7 +1017,7 @@ const Plus = {
     const old = $('#plusdlg'); if (old) old.remove();
     const d = document.createElement('div'); d.id = 'plusdlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     d.innerHTML = `<div class="plusbox"><div class="plusmark">Plus</div><h2>${tr('Päivän ilmaiset välivaiheet on käytetty')}</h2>
-      <p>${tr('Ilmaisversiossa saat ' + this.free + ' välivaiheratkaisua päivässä. Laskuvihko Plus näyttää välivaiheet ilman rajaa.')}</p>
+      <p>${tr('Ilmaisversiossa saat ' + this.free + ' välivaiheratkaisua päivässä. Mathbook Plus näyttää välivaiheet ilman rajaa.')}</p>
       <p class="plusdim">${tr('Kaikki muu toimii kuten ennen: laskut, yksiköt, kuvaajat ja PDF.')}</p>
       <div class="plusbtns"><button class="pluslater">${tr('Jatka ilman')}</button><a class="plusgo" href="${this.url}" target="_blank" rel="noopener">${tr('Liity odotuslistalle')}</a></div></div>`;
     const close = () => { d.remove(); removeEventListener('keydown', esc, true); };
@@ -1479,8 +1479,8 @@ function renderFiles() {
   const list = box.querySelector('.flist'); list.textContent = '';
   if (!hasFS) { list.innerHTML = tr('<div class="fnote">Vihkolista toimii Mac-sovelluksessa sekä Chromessa ja Edgessä.</div>'); return; }
   if (fsa && WebFS.need) {
-    list.innerHTML = WebFS.need === 'pick' ? tr('<div class="fnote">Valitse kansio, johon vihkosi tallennetaan (esim. Dokumentit/Laskuvihko). Lista näyttää sen vihkot.</div><button class="fbtn">Valitse kansio</button>')
-      : tr('<div class="fnote">Salli Laskuvihon käyttää kansiota <b></b>.</div><button class="fbtn">Salli</button>');
+    list.innerHTML = WebFS.need === 'pick' ? tr('<div class="fnote">Valitse kansio, johon vihkosi tallennetaan (esim. Dokumentit/Mathbook). Lista näyttää sen vihkot.</div><button class="fbtn">Valitse kansio</button>')
+      : tr('<div class="fnote">Salli Mathbookin käyttää kansiota <b></b>.</div><button class="fbtn">Salli</button>');
     const b = list.querySelector('.fnote b'); if (b) b.textContent = WebFS.folderName();
     list.querySelector('.fbtn').onclick = () => WebFS.need === 'pick' ? WebFS.pickFolder() : WebFS.allowFolder();
     return;
@@ -1596,7 +1596,7 @@ const commands = {
     try { localStorage.setItem('tables', on ? '1' : ''); } catch {}
   },
   new() { if (dirty && fileName !== null && !confirm(tr('Aloitetaanko uusi? Tallentamattomat muutokset häviävät.'))) return; if (dirty && fileName === null && hasContent() && !confirm(tr('Aloitetaanko uusi? Tätä vihkoa ei ole tallennettu.'))) return; doc = blank(); fileName = null; dirty = false; render(); focusBlock(doc.blocks[0].id); post({cmd: 'new'}); touch(); dirty = false; status(); },
-  open() { if (hasFS) post({cmd: 'open'}); else { const i = document.createElement('input'); i.type = 'file'; i.accept = '.laskuvihko,.json'; i.onchange = () => i.files[0].text().then(t => load(t, i.files[0].name.replace(/\.[^.]+$/, ''))); i.click(); } },
+  open() { if (hasFS) post({cmd: 'open'}); else { const i = document.createElement('input'); i.type = 'file'; i.accept = '.mathbook,.laskuvihko,.json'; i.onchange = () => i.files[0].text().then(t => load(t, i.files[0].name.replace(/\.[^.]+$/, ''))); i.click(); } },
   save() { if (hasFS) post({cmd: 'save', data: serialize(), name: $('#title').value || tr('Nimetön')}); else download(); },
   saveAs() { if (hasFS) post({cmd: 'saveAs', data: serialize(), name: $('#title').value || tr('Nimetön')}); else download(); },
   pdf() { document.activeElement && document.activeElement.blur(); applyTheme('apple'); if (native) post({cmd: 'pdf', name: $('#title').value || fileName || tr('Nimetön')}); else { print(); applyTheme(); } },
@@ -1638,7 +1638,7 @@ const hasContent = () => doc.blocks.some(b => !isEmpty(b)) || $('#title').value;
 function download() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([serialize()], {type: 'application/json'}));
-  a.download = ($('#title').value || tr('Nimetön')) + '.laskuvihko'; a.click();
+  a.download = ($('#title').value || tr('Nimetön')) + '.mathbook'; a.click();
   dirty = false; status();
 }
 

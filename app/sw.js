@@ -1,4 +1,4 @@
-// Laskuvihon nettiversio toimii myös ilman nettiä: kaikki ladattu talletetaan välimuistiin.
+// Mathbookin nettiversio toimii myös ilman nettiä: kaikki ladattu talletetaan välimuistiin.
 // Netin ollessa päällä haetaan aina uusin versio (päivitykset näkyvät heti), muuten käytetään talletettua.
 const C = 'laskuvihko-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'calc.js', 'graph.js', 'draw.js', 'webfs.js',
