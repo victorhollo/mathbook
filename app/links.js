@@ -3,7 +3,7 @@
 var APP_VERSION = '1.2';
 var LINKS = {
   site: 'https://victorhollo.github.io/mathbook/',
-  donate: '',   // esim. 'https://ko-fi.com/kayttajanimi'
+  donate: 'https://ko-fi.com/victorhollo',
   issues: 'https://github.com/victorhollo/mathbook/issues/new',
   email: '',    // julkinen palauteosoite
 };
