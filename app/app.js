@@ -9,8 +9,17 @@ const trAll = x => typeof x === 'string' ? tr(Kieli.tex(x)) : Array.isArray(x) ?
 const $ = s => document.querySelector(s);
 const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native;
 // fsa: Chrome/Edge osaa tallentaa suoraan tiedostoon ja kansioon (webfs.js); hasFS = Mac-sovellus tai fsa
-const fsa = !native && typeof WebFS !== 'undefined' && WebFS.ok, hasFS = !!native || fsa;
-const post = msg => native ? native.postMessage(msg) : fsa && WebFS.post(msg);
+// Upotus (?upotus=1): Pöllö-opiskelusovellus näyttää vihkon sivullaan. Vihko tulee ja tallentuu Pöllöön viesteinä,
+// kuten Mac-sovelluksessa; selaimen omaa tallennusta ei käytetä. Vain sama osoite tai localhost saa upottaa.
+const embedHost = (() => {
+  if (native || window.parent === window || !/[?&]upotus=1/.test(location.search)) return null;
+  try {
+    const o = (location.ancestorOrigins && location.ancestorOrigins[0]) || new URL(document.referrer).origin;
+    return o === location.origin || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o) ? o : null;
+  } catch { return null; }
+})();
+const fsa = !native && !embedHost && typeof WebFS !== 'undefined' && WebFS.ok, hasFS = !!native || fsa;
+const post = msg => native ? native.postMessage(msg) : embedHost ? parent.postMessage(Object.assign({mathbook: 1}, msg), embedHost) : fsa && WebFS.post(msg);
 // Mac or Windows keys: guessed from the computer, or picked with the toolbar button on the web (remembered)
 let osPick = ''; try { osPick = localStorage.getItem('lvOS') || ''; } catch {}
 const isMac = !!native || (osPick ? osPick === 'mac' : /Mac|iPhone|iPad/.test(navigator.platform));
@@ -785,6 +794,15 @@ function add(type) {
   insertAfter(cur ? cur.id : null, mk(type, extra));
 }
 
+// Pöllöstä tuodut rivit (esim. sama tehtävä uusilla luvuilla) kursorin rivin perään, tai loppuun
+function insertBlocks(list) {
+  const bs = list.filter(b => b && typeof b.type === 'string').map(b => Object.assign(mk(b.type), b, {id: uid()}));
+  if (!bs.length) return;
+  const cur = activeId ? idx(activeId) : -1, at = cur >= 0 ? cur + 1 : doc.blocks.length;
+  if (doc.blocks.length === 1 && isEmpty(doc.blocks[0])) doc.blocks = bs; else doc.blocks.splice(at, 0, ...bs);
+  render(); focusBlock(bs[0].id, false); touch();
+}
+
 function caretInfo(t) {
   const s = getSelection(); if (!s.rangeCount) return {};
   const r = s.getRangeAt(0);
@@ -1290,16 +1308,16 @@ const Store = (() => {
 function saveNow(closing) {
   clearTimeout(saveTimer); saveTimer = null;
   const data = serialize();
-  if (native) post({cmd: 'autosave', data, dirty});
+  if (native || embedHost) post({cmd: 'autosave', data, dirty});
   else if (Store.ready) (closing ? Store.flush : Store.put)(data, dirty);
 }
 function touch() {
   dirty = true; status();
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(saveNow, 600);
+  saveTimer = setTimeout(saveNow, embedHost ? 150 : 600);  // upotettuna Pöllö tallentaa itse, joten viesti lähtee heti
 }
 // closing or reloading the page (or hiding it): save the last change at once
-if (!native) {
+if (!native && !embedHost) {
   const bye = () => { if (saveTimer || Store.busy) saveNow(true); };
   addEventListener('pagehide', bye); addEventListener('beforeunload', bye);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') bye(); });
@@ -1319,7 +1337,7 @@ function flash(msg, ms = 2500) {
 
 function load(data, name) {
   try {
-    const d = typeof data === 'string' ? JSON.parse(data) : data;
+    const d = embedHost && !data ? blank() : typeof data === 'string' ? JSON.parse(data) : data;
     if (!d || !Array.isArray(d.blocks)) throw 0;
     doc = d; if (!doc.blocks.length) doc.blocks.push(mk('math'));
     fileName = name || null; dirty = false; activeId = null; lastMf = null;
@@ -1632,6 +1650,19 @@ const commands = {
     try { localStorage.setItem('files', on ? '1' : ''); } catch {}
     if (on) { renderFiles(); if (hasFS) post({cmd: 'listDocs'}); }
   },
+  // upotettuna: valitut rivit (tai tehtävä, jossa kursori on) Pöllöön tehtäväkortiksi
+  card() {
+    let ids = selIds.slice();
+    if (!ids.length && activeId) {
+      let a = idx(activeId), b = a + 1;
+      while (a > 0 && doc.blocks[a].type !== 'text') a--;
+      while (b < doc.blocks.length && doc.blocks[b].type !== 'text') b++;
+      ids = doc.blocks.slice(a, b).map(x => x.id);
+    }
+    if (!ids.length) return flash(tr('Valitse ensin tehtävän rivit.'));
+    saveNow();
+    post({cmd: 'card', blocks: ids.map(id => JSON.parse(JSON.stringify(byId(id))))});
+  },
   palette() { const p = $('#palette'); p.classList.toggle('show'); if (p.classList.contains('show') && innerWidth < 1400 && $('#tables').classList.contains('show')) commands.tables(); $('[data-cmd=palette]').classList.toggle('on', p.classList.contains('show')); post({cmd: 'pref', palette: p.classList.contains('show')}); },
 };
 const hasContent = () => doc.blocks.some(b => !isEmpty(b)) || $('#title').value;
@@ -1900,6 +1931,17 @@ if (!native) for (const b of document.querySelectorAll('[title]')) b.title = kb(
 $('#donatebtn').hidden = !LINKS.donate;
 if (native) $('#osbtn').remove(); else $('#osbtn').textContent = isMac ? 'Mac' : 'Windows';
 if (native) { doc = blank(); render(); post({cmd: 'ready'}); }
+else if (embedHost) {
+  document.documentElement.classList.add('embed');
+  doc = blank(); render();
+  addEventListener('message', e => {
+    const m = e.data;
+    if (e.source !== window.parent || e.origin !== embedHost || !m || m.mathbook !== 1) return;
+    if (m.cmd === 'load') load(m.data);
+    else if (m.cmd === 'insert' && Array.isArray(m.blocks)) insertBlocks(m.blocks);
+  });
+  post({cmd: 'ready'});
+}
 else {
   doc = blank(); render(); focusBlock(doc.blocks[0].id);
   Store.get().then(saved => {

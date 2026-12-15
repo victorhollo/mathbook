@@ -415,3 +415,10 @@ math-field.wrap{flex:1 1 100%}
 #donatebtn svg{color:#e11d48}
 @keyframes plusfade{from{opacity:0}}@keyframes pluspop{from{opacity:0;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){#plusdlg,.plusbox{animation:none}}
+
+/* Upotus Pöllöön (?upotus=1): vihkot, tiedostot ja haku hoitaa Pöllö */
+.embed-only { display: none; }
+html.embed .embed-only { display: flex; }
+html.embed [data-cmd=files], html.embed [data-cmd=new], html.embed [data-cmd=open], html.embed [data-cmd=save],
+html.embed [data-cmd=shot], html.embed [data-cmd=search], html.embed [data-cmd=feedback], html.embed #donatebtn,
+html.embed #title, html.embed #files, html.embed #status { display: none !important; }

@@ -6,6 +6,8 @@ const Kieli = (() => {
   const dicts = {}, malli = {};
   let lang = '';
   try { lang = localStorage.getItem('lvLang') || ''; } catch (e) {}
+  // upotettuna suomenkieliseen Pöllöön oletus on suomi (oman valinnan voi silti tehdä)
+  if (!NIMET[lang] && typeof location !== 'undefined' && /[?&]upotus=1/.test(location.search)) lang = 'fi';
   if (!NIMET[lang]) lang = /^fi\b/i.test((typeof window !== 'undefined' && window.LV_SYS_LANG) || (typeof navigator !== 'undefined' && navigator.language) || 'fi') ? 'fi' : 'en';
   const esc = s => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
 

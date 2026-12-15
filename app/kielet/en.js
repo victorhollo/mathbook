@@ -21,7 +21,7 @@ Kieli.add('en', {
   'Sievennä': 'Simplify', 'Ratkaise (⌘R)': 'Solve (⌘R)', 'Ratkaise': 'Solve',
   'Tekijöihin': 'Factor', 'Kehitä': 'Expand', 'Derivoi': 'Derivative', 'Integroi': 'Integrate',
   'Ratkaisu tai derivaatta välivaiheineen (⌘J)': 'Solution or derivative step by step (⌘J)', 'Vaiheittain': 'Steps',
-  'Kulman yksikkö': 'Angle unit', 'Symbolit': 'Symbols',
+  'Kulman yksikkö': 'Angle unit', 'Tehtäväkortti': 'Task card', 'Valitut rivit tai tehtävä, jossa kursori on, kertaukseen tehtäväkortiksi': 'Turn the selected rows, or the task with the cursor, into a review card', 'Valitse ensin tehtävän rivit.': 'Select the task rows first.', 'Symbolit': 'Symbols',
   'Kaavasto: kaavat, teoria ja taulukot sivupaneeliin': 'Formula book: formulas, theory and tables in a side panel', 'Kaavasto': 'Formula book',
   'Etsi kaikista vihkoista (⌘⇧F)': 'Search all notebooks (⌘⇧F)', 'Haku': 'Search',
   'Palaute': 'Feedback', 'Ilmoita viasta tai ehdota uutta ominaisuutta': 'Report a bug or suggest a feature',
