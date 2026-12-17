@@ -422,3 +422,6 @@ html.embed .embed-only { display: flex; }
 html.embed [data-cmd=files], html.embed [data-cmd=new], html.embed [data-cmd=open], html.embed [data-cmd=save],
 html.embed [data-cmd=shot], html.embed [data-cmd=search], html.embed [data-cmd=feedback], html.embed #donatebtn,
 html.embed #title, html.embed #files, html.embed #status { display: none !important; }
+/* Upotettuna Pöllö antaa leveän tilan: arkki täyttää sen ja aktiivinen kaavarivi on leveä */
+html.embed #page{max-width:none;padding:32px 48px 80px}
+html.embed .block.active math-field.main{min-width:min(100%,480px)}
