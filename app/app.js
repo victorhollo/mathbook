@@ -297,7 +297,18 @@ function newMathField(latex, cls) {
     if (e.key === 'Dead' && e.code === 'BracketRight' && e.shiftKey && !e.altKey && !e.metaKey && mf.mode !== 'latex') {
       e.preventDefault(); e.stopImmediatePropagation();
       mf.executeCommand('moveToSuperscript');
-    }
+      mf._deadCaret = true;
+    } else if (mf._deadCaret && e.key === '^') {
+      // the browser still sends the ^ itself after the dead key: drop it, or the exponent doubles
+      e.preventDefault(); e.stopImmediatePropagation(); mf._deadCaret = false;
+    } else if (!['Shift', 'Dead', 'Process', 'Unidentified'].includes(e.key)) mf._deadCaret = false;
+  }, true);
+  mf.addEventListener('compositionend', e => {
+    if (!mf._deadCaret) return;
+    mf._deadCaret = false;
+    if (!e.data || e.data[0] !== '^') return;
+    e.stopImmediatePropagation();
+    e.composedPath()[0].dispatchEvent(new CompositionEvent('compositionend', {data: e.data.slice(1), bubbles: true, composed: true}));
   }, true);
   // \nthroot and \cbrt are not real commands: turn them into roots when finished
   const ROOTS = {nthroot: '\\sqrt[#?]{#?}', cbrt: '\\sqrt[3]{#?}'};
