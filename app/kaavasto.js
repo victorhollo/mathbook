@@ -52,13 +52,18 @@ const Kaavasto = (() => {
     el.querySelectorAll('.kv-tab').forEach(b => b.classList.toggle('on', !q && b.dataset.tab === tab));
     if (!q) { for (const a of KAAVASTO[tab]) body.appendChild(aiheEl(a, !!auki[a.nimi], a.kaavat, a.taulukot.map(t => [t, t.rivit]), true)); return; }
     const sanat = norm(q).split(/\s+/).filter(Boolean), osuu = txt => { const n = norm(txt); return sanat.every(w => n.includes(w)); };
-    let n = 0;
+    // ensin aiheet, joiden nimessä sana on, sitten kaavojen nimet, viimeisenä osumat selitteissä ("luku" → Lukujonot ennen reaalilukua)
+    const alku = txt => { const n = ' ' + norm(txt).replace(/[^\p{L}\p{N}]+/gu, ' '); return sanat.every(w => n.includes(' ' + w)); };
+    const osumat = [];
     for (const ala of Object.keys(KAAVASTO)) for (const a of KAAVASTO[ala]) {
-      if (osuu(a.nimi)) { body.appendChild(aiheEl(a, true, a.kaavat, a.taulukot.map(t => [t, t.rivit]), true)); n++; continue; }
+      if (osuu(a.nimi)) { osumat.push([alku(a.nimi) ? 0 : 1, a, a.kaavat, a.taulukot.map(t => [t, t.rivit]), true]); continue; }
       const k = a.kaavat.filter(x => osuu(x.join(' ') + ' ' + a.nimi));
       const t = a.taulukot.map(x => [x, x.rivit.filter(r => osuu(r.join(' ') + ' ' + (x.otsikko || '')))]).filter(x => x[1].length);
-      if (k.length || t.length) { body.appendChild(aiheEl(a, true, k, t, false)); n++; }
+      if (k.length || t.length) osumat.push([k.some(x => osuu(x[0])) || t.some(x => osuu(x[0].otsikko || '')) ? 2 : 3, a, k, t, false]);
     }
+    osumat.sort((x, y) => x[0] - y[0]);
+    for (const [, a, k, t, teoria] of osumat) body.appendChild(aiheEl(a, true, k, t, teoria));
+    const n = osumat.length;
     if (!n) body.innerHTML = tr('<div class="kv-empty">Ei osumia. Kokeile toista sanaa, esim. <i>kitka</i>, <i>derivaatta</i> tai <i>tiheys</i>.</div>');
   }
   function rakenna() {
