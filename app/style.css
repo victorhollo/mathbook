@@ -309,8 +309,12 @@ html.shot,html.shot body{height:auto;display:block;background:var(--paper)}
 .shot math-field::part(menu-toggle),.shot math-field::part(virtual-keyboard-toggle){display:none}
 
 /* formulas inside text rows */
-.text span.im{display:inline-block;vertical-align:middle;margin:0 2px}
-.text math-field.inl{display:inline-block;min-width:24px;font-size:16px;padding:0 3px;border:1px solid transparent;border-radius:6px;background:transparent;vertical-align:middle}
+.text span.im{display:inline-block;vertical-align:baseline;margin:0}
+.text math-field.inl{display:inline-block;min-width:0;font-size:16px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;vertical-align:baseline}
+.text math-field.inl:focus-within{min-width:24px}
+/* the field's own padding made wide gaps around formulas in a sentence */
+.text math-field.inl::part(container){padding:4px 0}
+.text math-field.inl::part(content){padding:2px 0}
 .text math-field.inl:focus-within{border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:var(--field)}
 .text math-field.inl::part(menu-toggle),.text math-field.inl::part(virtual-keyboard-toggle){display:none}
 /* list of all notebooks */
